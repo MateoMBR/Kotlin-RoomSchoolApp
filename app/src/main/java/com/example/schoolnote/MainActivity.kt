@@ -38,7 +38,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Initialiser la base de données Room
         schoolDb = Room.databaseBuilder(
             applicationContext,
             SchoolDb::class.java,
@@ -71,7 +70,6 @@ fun SchoolScreen(schoolDao: SchoolDao) {
         Text("🎓 Room School Manager", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Section pour ajouter un élève
         Text("Ajouter un élève", style = MaterialTheme.typography.titleMedium)
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -103,7 +101,6 @@ fun SchoolScreen(schoolDao: SchoolDao) {
         Divider()
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Liste des élèves avec leurs notes
         Text("${students.value.size} élève(s)", style = MaterialTheme.typography.bodyMedium)
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -114,11 +111,9 @@ fun SchoolScreen(schoolDao: SchoolDao) {
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 
-                // Afficher les notes de cet élève si sélectionné
                 if (selectedStudentId.value == student.studentId) {
                     GradesList(student.studentId, schoolDao, scope)
                     
-                    // Section pour ajouter une note
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
